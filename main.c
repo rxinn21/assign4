@@ -4,6 +4,13 @@
 
 char toUpper(unsigned char c);
 
+typedef struct {
+    char courseName[64];
+    char courseSched[4];
+    unsigned int courseHours;
+    unsigned int courseSize;
+} COURSE;
+
 int main(void) {
     char input[255];
     int courseNum;
