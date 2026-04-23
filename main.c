@@ -33,6 +33,13 @@ int main(void) {
                 // create a course
                 fgets(input, 255, stdin);
                 sscanf(input, "%d", &courseNum);
+                fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
+                fread(&temp, sizeof(COURSE), 1, file);
+
+                if (courseHours != 0) {
+                    printf("Course has already been created\n");
+                }
+
                 break;
             case 'R':
                 // read a course file
