@@ -14,6 +14,7 @@ typedef struct {
 int main(void) {
     char input[255];
     int courseNum;
+    int courseHours;
 
     FILE *file = fopen("courses.dat", "r+b");
 
