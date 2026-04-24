@@ -84,6 +84,52 @@ int main(void) {
                 break;
             case 'U':
                 // update a course file
+
+                // read course number
+                fgets(input, 255, stdin);
+                sscanf(input, "%d", &courseNum);
+
+                // fseek and fread into temp
+                fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
+                fread(&temp, sizeof(COURSE), 1, file);
+
+                if (temp.courseHours != 0) {
+                    // course name update
+                    fgets(input, 255, stdin);
+                    if (input[0] != '\n') {
+                        strcpy(temp.courseName, input);
+                        temp.courseName[strcspn(temp.courseName, "\n")] = '\0';
+                    }
+
+                    // course schedule update
+                    fgets(input, 255, stdin);
+                    if (input[0] != '\n') {
+                        strcpy(temp.courseSched, input);
+                        temp.courseSched[strcspn(temp.courseSched, "\n")] = '\0';
+                    }
+
+
+                    // course hours update
+                    fgets(input, 255, stdin);
+                    sscanf(input, "%u", &temp.courseHours);
+                    if (input[0] != '\n') {
+                        strcpy(&temp.courseHours, input);
+                    }
+
+                    // course size update
+                    fgets(input, 255, stdin);
+                    sscanf(input, "%u", &temp.courseSize);
+                    if (input[0] != '\n') {
+                        strcpy(&temp.courseSize, input);
+                    }
+
+                    // set back to beginning of file
+                    fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
+                    fwrite(&temp, sizeof(COURSE), 1, file);
+                } else {
+                    printf("ERROR: course not found");
+                    break;
+                }
                 break;
             case 'D':
                 // delete a course file
