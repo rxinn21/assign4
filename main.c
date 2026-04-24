@@ -152,7 +152,7 @@ int main(void) {
                     fwrite(&temp, sizeof(COURSE), 1, file);
                     printf("%d was successfully deleted.\n", courseNum);
                 } else {
-                    printf("ERROR: course not found");
+                    printf("ERROR: course not found\n");
                     break;
                 }
                 break;
