@@ -13,7 +13,7 @@ typedef struct {
 
 int main(void) {
     char input[255];
-    int courseNum;
+    long courseNum;
     COURSE temp;
     COURSE newCourse;
 
