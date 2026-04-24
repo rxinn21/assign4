@@ -108,8 +108,7 @@ int main(void) {
                     // course schedule update
                     fgets(input, 255, stdin);
                     if (input[0] != '\n') {
-                        strcpy(temp.courseSched, input);
-                        temp.courseSched[strcspn(temp.courseSched, "\n")] = '\0';
+                        sscanf(input, "%s", temp.courseSched);
                     }
 
 
