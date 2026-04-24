@@ -154,7 +154,8 @@ int main(void) {
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                 result = fread(&temp, sizeof(COURSE), 1, file);
 
-                if (temp.courseHours != 0) {
+
+                if (temp.courseHours != 0 || result == 0) {
                     memset(&temp, 0, sizeof(COURSE));
                     fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                     fwrite(&temp, sizeof(COURSE), 1, file);
