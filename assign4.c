@@ -70,7 +70,7 @@ int main(void) {
             case 'R':
                 // read a course number
                 fgets(input, 255, stdin);
-                sscanf(input, "%d", &courseNum);
+                sscanf(input, "%ld", &courseNum);
 
                 // seek to the right position
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
