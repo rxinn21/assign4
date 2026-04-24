@@ -155,7 +155,7 @@ int main(void) {
                 }
                 break;
             default:
-                printf("Invalid option");
+                printf("ERROR: invalid option");
         }
     }
     fclose(file);
