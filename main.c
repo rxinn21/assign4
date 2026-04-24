@@ -29,7 +29,7 @@ int main(void) {
         COURSE newCourse;
         printf("Enter one of the following actions or press CTRL-D to exit.\nC - create a new course record\nR - read an exisitng course record\nU - update an existing course record\nD - delete an exisitng course record");
 
-        input[0] = toUpper(input[0]);
+        input[0] = toupper(input[0]);
         switch (input[0]) {
             case 'C':
                 // create a course
