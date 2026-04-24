@@ -77,7 +77,7 @@ int main(void) {
                 result = fread(&temp, sizeof(COURSE), 1, file);
 
                 // if course exists
-                if (temp.courseHours != 0) {
+                if (temp.courseHours != 0 || result == 0) {
                     // print all fields
                     printf("Course number: %d\n"
                            "Course name: %s\n"
