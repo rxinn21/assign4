@@ -136,6 +136,10 @@ int main(void) {
                     fwrite(&temp, sizeof(COURSE), 1, file);
                 } else {
                     printf("ERROR: course not found\n");
+                    fgets(input, 255, stdin); // skip name
+                    fgets(input, 255, stdin); // skip sched
+                    fgets(input, 255, stdin); // skip hours
+                    fgets(input, 255, stdin); // skip size
                     break;
                 }
                 break;
