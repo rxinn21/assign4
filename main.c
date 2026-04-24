@@ -148,7 +148,7 @@ int main(void) {
                     memset(&temp, 0, sizeof(COURSE));
                     fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                     fwrite(&temp, sizeof(COURSE), 1, file);
-                    printf("course number was successfully deleted.");
+                    printf("%d was successfully deleted.\n", courseNum);
                 } else {
                     printf("ERROR: course not found");
                     break;
