@@ -40,9 +40,9 @@ int main(void) {
                 fgets(input, 255, stdin);
                 sscanf(input, "%d", &courseNum);
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
-                fread(&temp, sizeof(COURSE), 1, file);
-
-                if (temp.courseHours != 0) {
+                result = fread(&temp, sizeof(COURSE), 1, file);
+                printf("DEBUG result: %d, courseHours: %u\n", result, temp.courseHours);
+                if (temp.courseHours != 0 || result == 0) {
                     printf("ERROR: course already exists\n");
                     break;
                 } else {
