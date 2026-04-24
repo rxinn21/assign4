@@ -122,7 +122,7 @@ int main(void) {
                     fgets(input, 255, stdin);
                     sscanf(input, "%u", &temp.courseSize);
                     if (input[0] != '\n') {
-                        strcpy(&temp.courseSize, input);
+                        sscanf(input, "%u", &temp.courseSize);
                     }
 
                     // set back to beginning of file
