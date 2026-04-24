@@ -69,8 +69,12 @@ int main(void) {
 
                 // if course exists
                 if (temp.courseHours != 0) {
-                    // print error
-                    printf("ERROR: Course not found");
+                    // print all fields
+                    printf("Course number: %d\n"
+                           "Course name: %s\n"
+                           "Scheduled days: %s\n"
+                           "Credit hours: %u\n"
+                           "Enrolled Students: %u\n", courseNum, temp.courseName, temp.courseSched, temp.courseHours, temp.courseSize);
                 } else {
                     // print all fields
                     printf("Course number: %d\n"
