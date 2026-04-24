@@ -37,7 +37,7 @@ int main(void) {
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                 fread(&temp, sizeof(COURSE), 1, file);
 
-                if (courseHours != 0) {
+                if (temp.courseHours != 0) {
                     printf("Course has already been created\n");
                 }
 
