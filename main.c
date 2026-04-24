@@ -159,6 +159,7 @@ int main(void) {
             default:
                 printf("ERROR: invalid option");
         }
+        printf("Enter one of the following actions or press CTRL-D to exit.\nC - create a new course record\nR - read an exisitng course record\nU - update an existing course record\nD - delete an exisitng course record");
     }
     fclose(file);
     return 0;
