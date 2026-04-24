@@ -74,7 +74,7 @@ int main(void) {
 
                 // seek to the right position
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
-                fread(&temp, sizeof(COURSE), 1, file);
+                result = fread(&temp, sizeof(COURSE), 1, file);
 
                 // if course exists
                 if (temp.courseHours != 0) {
