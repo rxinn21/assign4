@@ -82,7 +82,7 @@ int main(void) {
                 } else {
 
                     // print error
-                    printf("ERROR: course not found");
+                    printf("ERROR: course not found\n");
                     break;
                 }
                 break;
