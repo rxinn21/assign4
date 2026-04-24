@@ -42,7 +42,7 @@ int main(void) {
                 fread(&temp, sizeof(COURSE), 1, file);
 
                 if (temp.courseHours != 0) {
-                    printf("ERROR: course already exists");
+                    printf("ERROR: course already exists\n");
                     break;
                 } else {
                     fgets(newCourse.courseName, 64, stdin); // reads new course name into COURSE variable newCourse
