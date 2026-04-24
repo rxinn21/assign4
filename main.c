@@ -131,7 +131,7 @@ int main(void) {
                     fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                     fwrite(&temp, sizeof(COURSE), 1, file);
                 } else {
-                    printf("ERROR: course not found");
+                    printf("ERROR: course not found\n");
                     break;
                 }
                 break;
