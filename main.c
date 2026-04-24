@@ -133,6 +133,24 @@ int main(void) {
                 break;
             case 'D':
                 // delete a course file
+
+                // read the course number
+                fgets(input, 255, stdin);
+                sscanf(input, "%d", &courseNum);
+
+                // fseek and fread into temp
+                fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
+                fread(&temp, sizeof(COURSE), 1, file);
+
+                if (temp.courseHours != 0) {
+                    memset(&temp, 0, sizeof(COURSE));
+                    fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
+                    fwrite(&temp, sizeof(COURSE), 1, file);
+                    printf("course number was successfully deleted.");
+                } else {
+                    printf("ERROR: course not found");
+                    break;
+                }
                 break;
             default:
                 printf("Invalid option");
