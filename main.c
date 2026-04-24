@@ -39,6 +39,18 @@ int main(void) {
 
                 if (temp.courseHours != 0) {
                     printf("Course has already been created\n");
+                    break;
+                } else {
+                    fgets(newCourse.courseName, 64, stdin);
+                    newCourse.courseName[strcspn(newCourse.courseName, "\n")] = '\0';
+                    fgets(newCourse.courseSched, 4, stdin);
+                    newCourse.courseSched[strcspn(newCourse.courseSched, "\n")] = '\0';
+                    fgets(input, 255, stdin);
+                    sscanf(input, "%u", &newCourse.courseHours);
+                    fgets(input, 255, stdin);
+                    sscanf(input, "%u", &newCourse.courseSize);c
+                    fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
+                    fwrite(&newCourse, sizeof(COURSE),1, file);
                 }
 
                 break;
