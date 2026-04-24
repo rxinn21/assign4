@@ -48,8 +48,8 @@ int main(void) {
                     fgets(newCourse.courseName, 64, stdin); // reads new course name into COURSE variable newCourse
                     newCourse.courseName[strcspn(newCourse.courseName, "\n")] = '\0'; // gets rid of newline character of courseName
 
-                    fgets(newCourse.courseSched, 4, stdin); // reads new course schedule into COURSE variable newCourse
-                    newCourse.courseSched[strcspn(newCourse.courseSched, "\n")] = '\0'; // gets rid of the newline character of newCourse
+                    fgets(input, 255, stdin); // reads new course schedule into COURSE variable newCourse
+                    sscanf(input, "%s", newCourse.courseSched);
 
                     fgets(input, 255, stdin); // reads the next input ( course hours)
                     sscanf(input, "%u", &newCourse.courseHours);
