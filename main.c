@@ -14,7 +14,6 @@ typedef struct {
 int main(void) {
     char input[255];
     int courseNum;
-    int courseHours;
     COURSE temp;
     COURSE newCourse;
 
