@@ -102,7 +102,7 @@ int main(void) {
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                 fread(&temp, sizeof(COURSE), 1, file);
 
-                if (temp.courseHours != 0) {
+                if (temp.courseHours != 0 || result == 0) {
                     // course name update
                     fgets(input, 255, stdin);
                     if (input[0] != '\n') {
