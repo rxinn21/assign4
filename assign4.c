@@ -49,7 +49,8 @@ int main(void) {
                     fgets(input, 255, stdin); // skip hours
                     fgets(input, 255, stdin); // skip size
                 } else {
-                    fgets(newCourse.courseName, 64, stdin); // reads new course name into COURSE variable newCourse
+                    fgets(newCourse.courseName, 255, stdin); // reads new course name into COURSE variable newCourse
+                    strcpy(newCourse.courseName, temp.courseName);
                     newCourse.courseName[strcspn(newCourse.courseName, "\n")] = '\0'; // gets rid of newline character of courseName
 
                     fgets(input, 255, stdin); // reads new course schedule into COURSE variable newCourse
