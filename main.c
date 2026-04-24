@@ -59,7 +59,26 @@ int main(void) {
 
                 break;
             case 'R':
-                // read a course file
+                // read a course number
+                fgets(input, 255, stdin);
+                sscanf(input, "%d", &courseNum);
+
+                // seek to the right position
+                fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
+                fread(&temp, sizeof(COURSE), 1, file);
+
+                // if course exists
+                if (temp.courseHours != 0) {
+                    // print error
+                    printf("ERROR: Course not found");
+                } else {
+                    // print all fields
+                    printf("Course number: %d\n"
+                           "Course name: %s\n"
+                           "Scheduled days: %s\n"
+                           "Credit hours: %u\n"
+                           "Enrolled Students: %u\n", courseNum, temp.courseName, temp.courseSched, temp.courseHours, temp.courseSize);
+                }
                 break;
             case 'U':
                 // update a course file
