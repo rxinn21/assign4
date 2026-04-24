@@ -38,7 +38,7 @@ int main(void) {
             case 'C':
                 // create a course
                 fgets(input, 255, stdin);
-                sscanf(input, "%d", &courseNum);
+                sscanf(input, "%ld", &courseNum);
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                 result = fread(&temp, sizeof(COURSE), 1, file);
                 printf("DEBUG result: %d, courseHours: %u\n", result, temp.courseHours);
