@@ -34,6 +34,7 @@ int main(void) {
         printf("Enter one of the following actions or press CTRL-D to exit.\nC - create a new course record\nR - read an exisitng course record\nU - update an existing course record\nD - delete an exisitng course record");
 
         input[0] = toupper(input[0]);
+        printf("DEBUG action: %c\n", input[0]);
         memset(&newCourse, 0, sizeof(COURSE));
         switch (input[0]) {
             case 'C':
