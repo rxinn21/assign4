@@ -96,7 +96,7 @@ int main(void) {
 
                 // read course number
                 fgets(input, 255, stdin);
-                sscanf(input, "%d", &courseNum);
+                sscanf(input, "%ld", &courseNum);
 
                 // fseek and fread into temp
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
