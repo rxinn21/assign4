@@ -16,6 +16,7 @@ int main(void) {
     long courseNum;
     COURSE temp;
     COURSE newCourse;
+    int result;
 
     FILE *file = fopen("courses.dat", "r+b");
 
