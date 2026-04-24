@@ -115,7 +115,7 @@ int main(void) {
                     fgets(input, 255, stdin);
                     sscanf(input, "%u", &temp.courseHours);
                     if (input[0] != '\n') {
-                        strcpy(&temp.courseHours, input);
+                        sscanf(input, "%u", &temp.courseHours);
                     }
 
                     // course size update
