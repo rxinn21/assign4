@@ -63,7 +63,7 @@ int main(void) {
                     fgets(input, 255, stdin); // reads the next input ( course size )
                     sscanf(input, "%u", &newCourse.courseSize);
 
-                    fseek(file, courseNum * sizeof(COURSE), SEEK_SET); // sets position back to beginning of file
+                    fseek(file, (long)courseNum * sizeof(COURSE), SEEK_SET); // sets position back to beginning of file
                     fwrite(&newCourse, sizeof(COURSE),1, file); // writes changes into files
                 }
 
