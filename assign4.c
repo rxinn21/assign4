@@ -80,7 +80,7 @@ int main(void) {
                 // if course exists
                 if (temp.courseHours != 0 && result != 0) {
                     // print all fields
-                    printf("Course number: %d\n"
+                    printf("Course number: %ld\n"
                            "Course name: %s\n"
                            "Scheduled days: %s\n"
                            "Credit hours: %u\n"
