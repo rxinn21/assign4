@@ -43,8 +43,7 @@ int main(void) {
                 sscanf(input, "%ld", &courseNum);
                 fseek(file, courseNum * sizeof(COURSE), SEEK_SET);
                 result = fread(&temp, sizeof(COURSE), 1, file);
-                printf("DEBUG result: %d, courseHours: %u\n", result, temp.courseHours);
-                if (temp.courseHours != 0 || result == 0) {
+                if (temp.courseHours != 0 && result != 0) {
                     printf("ERROR: course already exists\n");
                     fgets(input, 255, stdin); // skip name
                     fgets(input, 255, stdin); // skip sched
